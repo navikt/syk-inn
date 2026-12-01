@@ -5990,7 +5990,7 @@ __metadata:
   dependencies:
     "@playwright/test": "npm:^1.65.1"
     date-fns: "npm:^4.4.0"
-    remeda: "npm:^2.62.2"
+    remeda: "npm:^2.62.4"
   languageName: unknown
   linkType: soft
 
@@ -9886,10 +9886,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"remeda@npm:^2.62.2":
-  version: 2.62.2
-  resolution: "remeda@npm:2.62.2"
-  checksum: 10c0/bb74de580a63fd19e5fd8047538bfd37147d2d225d0d0cfcb137f6b442719d4fb628a28410eb6c0665f026a39e24b652062ba6b3e29286d939854240bfa945ce
+"remeda@npm:^2.62.4":
+  version: 2.62.4
+  resolution: "remeda@npm:2.62.4"
+  checksum: 10c0/7e502325a64d5af3b4d9ea6457b2ca8173504f3d3206b2a56661dcf594cb6e44a5526a0a196fe853934c1d789124d4944a1162558c7e059667630ab3aa005407
   languageName: node
   linkType: hard
 
@@ -10787,7 +10787,7 @@ __metadata:
     react-hook-form: "npm:7.92.0"
     react-redux: "npm:^9.3.1"
     remark-gfm: "npm:^4.0.1"
-    remeda: "npm:^2.62.2"
+    remeda: "npm:^2.62.4"
     rxjs: "npm:^7.8.2"
     sonner: "npm:^2.0.8"
     tailwind-merge: "npm:^3.7.1"
