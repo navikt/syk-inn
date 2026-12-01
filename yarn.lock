@@ -2575,49 +2575,49 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/aksel-icons@npm:^8.23.0":
-  version: 8.23.0
-  resolution: "@navikt/aksel-icons@npm:8.23.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Faksel-icons%2F8.23.0%2F311555ce46b07fdc883d5398adbb0c7a47be45cd"
-  checksum: 10c0/560c4596df335e72ffa87b2dfac837b785b78090e29a3ccfcaadd4f4222971b2884ce0b26313d89ea4d1527c8dc137c0df52bf864c4d807a08145bc563b1a779
+"@navikt/aksel-icons@npm:^8.23.2":
+  version: 8.23.2
+  resolution: "@navikt/aksel-icons@npm:8.23.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Faksel-icons%2F8.23.2%2F5e08ff39bcc83b9c5da45941c483c4b2b485b0a2"
+  checksum: 10c0/5958c908ac39b8ae9bef0a4a6cea958e89ba87151415ef41c18718c495e7df5d923d9973ebe2e05c984f41390e1392d7fccb003195477a14e452b9e23ef52205
   languageName: node
   linkType: hard
 
-"@navikt/ds-css@npm:^8.23.0":
-  version: 8.23.0
-  resolution: "@navikt/ds-css@npm:8.23.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-css%2F8.23.0%2F25c581536d7651058a0d1652a6814b4657761dc0"
-  checksum: 10c0/3311842425c00257e43b7d0b4c0185e15bb7c58cdc4d2b5f01ef8f94c635691ea41ca89eee8e2ef338ecf4c7de3416b1d850cd3580ca14d3e0434da34725192a
+"@navikt/ds-css@npm:^8.23.2":
+  version: 8.23.2
+  resolution: "@navikt/ds-css@npm:8.23.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-css%2F8.23.2%2F33564fb91d614933a702d75f70301ef0139a1885"
+  checksum: 10c0/c239205b9940eb7e7bb4da318651df897bde4ef4cf8c1105a85cb4b71e0cdd949f72feb46916f108412d077703a227bf02b861872b8c1bb9f02bdab7f1f8ec2d
   languageName: node
   linkType: hard
 
-"@navikt/ds-react@npm:^8.23.0":
-  version: 8.23.0
-  resolution: "@navikt/ds-react@npm:8.23.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-react%2F8.23.0%2F2719a502c207c16a55528c580b2d5fc88697d0b1"
+"@navikt/ds-react@npm:^8.23.2":
+  version: 8.23.2
+  resolution: "@navikt/ds-react@npm:8.23.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-react%2F8.23.2%2F7a0cf077cc0520434f86189286111d2c95e44555"
   dependencies:
     "@floating-ui/react": "npm:0.27.20"
     "@floating-ui/react-dom": "npm:^2.1.9"
-    "@navikt/aksel-icons": "npm:^8.23.0"
-    "@navikt/ds-tokens": "npm:^8.23.0"
+    "@navikt/aksel-icons": "npm:^8.23.2"
+    "@navikt/ds-tokens": "npm:^8.23.2"
     date-fns: "npm:^4.0.0"
     react-day-picker: "npm:10.0.2"
   peerDependencies:
     "@types/react": ^17.0.30 || ^18 || ^19
     react: ^17 || ^18 || ^19
     react-dom: ^17 || ^18 || ^19
-  checksum: 10c0/de9e683d4f95a3b7df1d8a948c81e9cd7b34bc1c3594a7f1bf77cfc4ef37d55df4cd8912134d063e2c6a701da50b71a7181011e1737a9ff759166776246fe7b5
+  checksum: 10c0/c1c177e9ba0144241e78210ade8e598486af5725cfc23a24ab87a6980f32b69297a66bc84e88aa747ea74027011f2f9e956ccc1aabbe8f137a662b74d6b05a86
   languageName: node
   linkType: hard
 
-"@navikt/ds-tailwind@npm:^8.23.0":
-  version: 8.23.0
-  resolution: "@navikt/ds-tailwind@npm:8.23.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-tailwind%2F8.23.0%2Ff55efc25956862cf2dbf6569c2770a96b54f70b8"
-  checksum: 10c0/d435320d8d2f45a804be8da41c43a0e4aaf9a8361f465f0e7da1b281e631e399da7b33c845e70629a23d36c86bf8fce573726d84b3bdf6d5bc6d490e80c2c565
+"@navikt/ds-tailwind@npm:^8.23.2":
+  version: 8.23.2
+  resolution: "@navikt/ds-tailwind@npm:8.23.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-tailwind%2F8.23.2%2F17c7c988c9c91cb17361af1b357f58c335e6f981"
+  checksum: 10c0/46cf8a8d6f6f9ef3cd71224edcbf4fc42e941ce7c037bb89b3ce52aa80b1877aa80604448727114dc566c4df5f717e6b667d0f80411f706f36e007b6e245836f
   languageName: node
   linkType: hard
 
-"@navikt/ds-tokens@npm:^8.23.0":
-  version: 8.23.0
-  resolution: "@navikt/ds-tokens@npm:8.23.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-tokens%2F8.23.0%2F569a10706977258093e2ecf396f29884b03562f9"
-  checksum: 10c0/d77ee1ef204527868b7f25ef20255474c03fd70b36dad25df3c9e45f41520da01a93e12ddc696caac9309c6cea4bd46bf5168fe967af19e0093d2f06ffbbb639
+"@navikt/ds-tokens@npm:^8.23.2":
+  version: 8.23.2
+  resolution: "@navikt/ds-tokens@npm:8.23.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-tokens%2F8.23.2%2Ff81e8ca281eeb12b0ed253fb5b7ddd1683a902b5"
+  checksum: 10c0/4360eae2c0b25fd0a7630e35bccb5ad8b9c1b5a5dfa0d12e6bddc1effa048afe4f4ef25c7d63fe61879a777c68dbb6d6659ae3a828739301ec5eced617b44db2
   languageName: node
   linkType: hard
 
@@ -10725,10 +10725,10 @@ __metadata:
     "@limegrass/eslint-plugin-import-alias": "npm:^1.6.1"
     "@mdx-js/loader": "npm:^3.1.1"
     "@mdx-js/react": "npm:^3.1.1"
-    "@navikt/aksel-icons": "npm:^8.23.0"
-    "@navikt/ds-css": "npm:^8.23.0"
-    "@navikt/ds-react": "npm:^8.23.0"
-    "@navikt/ds-tailwind": "npm:^8.23.0"
+    "@navikt/aksel-icons": "npm:^8.23.2"
+    "@navikt/ds-css": "npm:^8.23.2"
+    "@navikt/ds-react": "npm:^8.23.2"
+    "@navikt/ds-tailwind": "npm:^8.23.2"
     "@navikt/next-logger": "npm:^5.0.2"
     "@navikt/pino-logger": "npm:^5.0.2"
     "@navikt/smart-on-fhir": "npm:^2.0.0"
