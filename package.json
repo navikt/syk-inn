@@ -107,7 +107,7 @@
         "@types/node": "^24.19.2",
         "@types/react": "19.3.0",
         "@types/react-dom": "19.3.0",
-        "@vitest/coverage-v8": "5.1.1",
+        "@vitest/coverage-v8": "5.1.2",
         "asciichart": "^1.5.25",
         "concurrently": "^10.0.7",
         "hono": "^4.13.19",
@@ -125,7 +125,7 @@
         "testcontainers": "^12.2.2",
         "typescript": "^7.0.2",
         "vite": "^8.3.8",
-        "vitest": "^5.1.1"
+        "vitest": "^5.1.2"
     },
     "resolutions": {
         "@opentelemetry/api": "1.9.1"
