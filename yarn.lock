@@ -2648,20 +2648,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/smart-on-fhir@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "@navikt/smart-on-fhir@npm:2.0.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fsmart-on-fhir%2F2.0.0%2Fb5dba3f4c6af9309bae434b095bd4102bfd47855"
+"@navikt/smart-on-fhir@npm:^2.0.3":
+  version: 2.0.3
+  resolution: "@navikt/smart-on-fhir@npm:2.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fsmart-on-fhir%2F2.0.3%2F1a7417505b1125953d55897dc7213503aeba3a10"
   dependencies:
     "@navikt/pino-logger": "npm:^5.0.2"
     "@opentelemetry/api": "npm:^1.9.1"
     "@opentelemetry/core": "npm:^2.12.0"
-    jose: "npm:^6.2.13"
-    openid-client: "npm:^6.8.8"
-    quick-lru: "npm:^7.3.0"
+    jose: "npm:^6.2.18"
+    openid-client: "npm:^6.9.1"
+    quick-lru: "npm:^8.0.0"
   peerDependencies:
     pino: 9 || 10
     zod: 4
-  checksum: 10c0/fdc237ddb4b2d6dd0ac8a386fdb0de1af27db661a04bf524df86788aca3ee56ccc5530bfafe905f1a88d5bb12f554543b45f62219959aa8deeb95a1124aa2f70
+  checksum: 10c0/328cb9026ebc4e7eb737bf83d9b80f97c8b5c6cc23ccb6d2bd9d224bf98b5b4c28f9e883cd718825be34f161227241de71e1dd37165041e0b08ebf7a8298d6f0
   languageName: node
   linkType: hard
 
@@ -7170,7 +7170,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jose@npm:^6.2.13, jose@npm:^6.2.18":
+"jose@npm:^6.2.18":
   version: 6.2.18
   resolution: "jose@npm:6.2.18"
   checksum: 10c0/95144c43dfa0c8206f13f8133ed74ba9106785df81c864d6399af06616ad8fdbdc18937109aac099f560f6159aaf2fe2fca3984a6629c899af396a1e9986008d
@@ -8825,7 +8825,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"openid-client@npm:^6.8.8":
+"openid-client@npm:^6.9.1":
   version: 6.9.1
   resolution: "openid-client@npm:6.9.1"
   dependencies:
@@ -9602,6 +9602,13 @@ __metadata:
   version: 7.3.0
   resolution: "quick-lru@npm:7.3.0"
   checksum: 10c0/28dc8eaadcd489d26917f238ad27a6b09f8fe3a609152b0a4f399d5805094e07b56fe1e8c0d7ade0c11463c31bef329803672effc559601daf160a85f578fd05
+  languageName: node
+  linkType: hard
+
+"quick-lru@npm:^8.0.0":
+  version: 8.0.0
+  resolution: "quick-lru@npm:8.0.0"
+  checksum: 10c0/0d8e9ba770de9ee56c6e4bede10399c5b20b506c71c4e7eb1f745f473ce44ca4356c313ef53720e49609d952f054e969ef8953445548b452323a5d5eb4b56c72
   languageName: node
   linkType: hard
 
@@ -10731,7 +10738,7 @@ __metadata:
     "@navikt/ds-tailwind": "npm:^8.23.0"
     "@navikt/next-logger": "npm:^5.0.2"
     "@navikt/pino-logger": "npm:^5.0.2"
-    "@navikt/smart-on-fhir": "npm:^2.0.0"
+    "@navikt/smart-on-fhir": "npm:^2.0.3"
     "@navikt/syk-zara": "workspace:*"
     "@navikt/texas": "npm:^4.2.3"
     "@navikt/tsm-diagnoser": "npm:^2026.8.25"

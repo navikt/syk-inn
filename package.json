@@ -52,7 +52,7 @@
         "@navikt/ds-tailwind": "^8.23.0",
         "@navikt/next-logger": "^5.0.2",
         "@navikt/pino-logger": "^5.0.2",
-        "@navikt/smart-on-fhir": "^2.0.0",
+        "@navikt/smart-on-fhir": "^2.0.3",
         "@navikt/syk-zara": "workspace:*",
         "@navikt/texas": "^4.2.3",
         "@navikt/tsm-diagnoser": "^2026.8.25",
