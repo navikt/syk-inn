@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 
 import { getHelseIdBehandler, validateHelseIdAccessToken } from '#core/auth/helseid/helseid'
-import { gcpBucketClient } from '#core/pdf/bucket/bucket-client'
+import { getOrCreatePdf } from '#core/pdf/pdf-service'
 import { sykInnApiClient } from '#core/services/syk-inn-api/syk-inn-api-client'
 import { failSpan, spanServerAsync } from '#lib/otel/server'
 
@@ -32,20 +32,18 @@ export async function GET(_: NextRequest, { params }: RouteContext<'/pdf/[sykmel
         }
 
         try {
-            const metadata = await gcpBucketClient.pdfMetadata(sykmeldingId)
-            if (metadata == null) {
-                failSpan(span, 'PDF does not exist in bucket')
-                return new Response('Not found', { status: 404 })
+            const pdf = await getOrCreatePdf(sykmelding)
+            if (!pdf.ok) {
+                failSpan(span, `Failed to get or create PDF, cause: ${pdf.error}`)
+                return new Response('Internal server error', { status: 500 })
             }
 
             span.setAttributes({
-                'pdf.size': metadata.size,
+                'pdf.source': pdf.source,
                 'pdf.sykmeldingId': sykmeldingId,
             })
 
-            const pdf = await gcpBucketClient.getPdfFromBucket(sykmeldingId)
-
-            return new Response(pdf as Uint8Array<ArrayBuffer>, {
+            return new Response(pdf.pdf, {
                 headers: {
                     'Content-Type': 'application/pdf',
                     'Content-Disposition': 'inline; filename="sykmelding.pdf"',
