@@ -5,7 +5,7 @@
     "packageManager": "yarn@4.19.0",
     "type": "module",
     "engines": {
-        "node": "24"
+        "node": "26"
     },
     "workspaces": [
         "libs/*",

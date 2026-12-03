@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: navikt/tsm-workflows/actions/yarn@main
         with:
+          node: '26'
           READER_TOKEN: ${{ secrets.READER_TOKEN }}
       - run: yarn next typegen
       - run: yarn fmt:check
@@ -43,6 +44,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: navikt/tsm-workflows/actions/yarn@main
         with:
+          node: '26'
           READER_TOKEN: ${{ secrets.READER_TOKEN }}
       - uses: navikt/tsm-workflows/actions/typst@main
         with:
@@ -59,17 +61,20 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
+      - uses: navikt/tsm-workflows/actions/yarn@main
+        with:
+          node: '26'
+          READER_TOKEN: ${{ secrets.READER_TOKEN }}
       - uses: navikt/tsm-workflows/actions/typst@main
         with:
           typst-version: ${{ env.TYPST_VERSION }}
-      - uses: navikt/tsm-workflows/actions/next/build@main
+      - uses: navikt/tsm-workflows/actions/next@main
         id: next-build
         with:
           app: syk-inn
           env: dev
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           salsa: false
-          disable-docker-cache: 'true'
     outputs:
       image: ${{ steps.next-build.outputs.image }}
 
@@ -79,17 +84,20 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
+      - uses: navikt/tsm-workflows/actions/yarn@main
+        with:
+          node: '26'
+          READER_TOKEN: ${{ secrets.READER_TOKEN }}
       - uses: navikt/tsm-workflows/actions/typst@main
         with:
           typst-version: ${{ env.TYPST_VERSION }}
-      - uses: navikt/tsm-workflows/actions/next/build@main
+      - uses: navikt/tsm-workflows/actions/next@main
         id: next-build
         with:
           app: syk-inn
           env: demo
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           salsa: false
-          disable-docker-cache: 'true'
     outputs:
       image: ${{ steps.next-build.outputs.image }}
 
@@ -99,17 +107,20 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
+      - uses: navikt/tsm-workflows/actions/yarn@main
+        with:
+          node: '26'
+          READER_TOKEN: ${{ secrets.READER_TOKEN }}
       - uses: navikt/tsm-workflows/actions/typst@main
         with:
           typst-version: ${{ env.TYPST_VERSION }}
-      - uses: navikt/tsm-workflows/actions/next/build@main
+      - uses: navikt/tsm-workflows/actions/next@main
         id: next-build
         with:
           app: syk-inn
           env: prod
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           salsa: false
-          disable-docker-cache: 'true'
     outputs:
       image: ${{ steps.next-build.outputs.image }}
 
@@ -156,10 +167,10 @@ jobs:
       - uses: nais/setup@v1
         with:
           team: tsm
+          environment: dev-gcp
       - name: deploy to dev-gcp
         run: |
           nais apply .nais/app.yaml \
-            --environment dev-gcp \
             --set spec.image="${{ needs.build-dev.outputs.image }}" \
             --wait
 
@@ -176,10 +187,10 @@ jobs:
       - uses: nais/setup@v1
         with:
           team: tsm
+          environment: dev-gcp
       - name: deploy demo to dev-gcp
         run: |
           nais apply .nais/app.demo.yaml \
-            --environment dev-gcp \
             --set spec.image="${{ needs.build-demo.outputs.image }}" \
             --wait
 
@@ -196,10 +207,10 @@ jobs:
       - uses: nais/setup@v1
         with:
           team: tsm
+          environment: prod-gcp
       - name: deploy to prod-gcp
         run: |
           nais apply .nais/app.yaml \
-            --environment prod-gcp \
             --set spec.image="${{ needs.build-prod.outputs.image }}" \
             --wait
 
@@ -208,6 +219,10 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
+      - uses: navikt/tsm-workflows/actions/yarn@main
+        with:
+          node: '26'
+          READER_TOKEN: ${{ secrets.READER_TOKEN }}
       - uses: navikt/tsm-workflows/actions/typst@main
         with:
           typst-version: ${{ env.TYPST_VERSION }}
@@ -237,7 +252,7 @@ jobs:
       - uses: actions/setup-node@v6
         id: setup-node
         with:
-          node-version: 24
+          node-version: 26
       # We specifically do not use the yarn cache here, because installing the playwright e2e workspace is actually faster without cache
       - run: yarn workspaces focus e2e
       - uses: navikt/tsm-workflows/actions/playwright/run@main
