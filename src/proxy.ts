@@ -4,7 +4,7 @@ import { SESSION_COOKIE_NAME } from '#core/session/cookies'
 import { UNLEASH_COOKIE_NAME } from '#core/toggles/const'
 import { shouldUseMockEngine } from '#dev/mock-engine'
 import { MOCK_HELSEID_TOKEN_NAME, sessionToTokens } from '#helseid-mock-server/next'
-import { getServerEnv } from '#lib/env'
+import { bundledEnv, getServerEnv } from '#lib/env'
 import { spanServerAsync } from '#lib/otel/server'
 import { pathWithBasePath } from '#lib/url'
 
@@ -21,6 +21,8 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
                 name: SESSION_COOKIE_NAME,
                 value: sessionId,
                 httpOnly: true,
+                path: bundledEnv.NEXT_PUBLIC_BASE_PATH ?? '/',
+                secure: true,
                 maxAge: 60 * 60 * 24 * 30,
             })
         }
