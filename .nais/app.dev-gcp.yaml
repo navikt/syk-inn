@@ -25,6 +25,7 @@ spec:
         - host: 'auth.demo.engram.no'
         - host: 'epj.ekstern.dev.nav.no'
         - host: 'helseid-sts.test.nhn.no'
+        - host: 'fhir-dev.anitadental.no'
   env:
     - name: HELSEID_URL
       value: https://helseid-sts.test.nhn.no
