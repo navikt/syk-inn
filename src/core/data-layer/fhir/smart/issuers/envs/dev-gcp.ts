@@ -62,6 +62,13 @@ export function getKnownDevFhirServers(): KnownFhirServer[] {
             clientSecret: configuration.engramClientSecret,
         },
         {
+            name: 'Vera Clinic (test)',
+            issuer: 'https://api.veraepj.no/api/fhir/r4',
+            type: 'confidential-asymmetric',
+            method: 'private_key_jwt',
+            privateKey: env.fhir.privateJwk,
+        },
+        {
             name: 'nav-epj',
             issuer: 'https://epj.ekstern.dev.nav.no/fhir',
             type: 'confidential-symmetric',
