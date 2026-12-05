@@ -778,7 +778,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@grafana/faro-web-sdk@npm:2.14.0, @grafana/faro-web-sdk@npm:^2.14.0":
+"@grafana/faro-core@npm:^2.15.0":
+  version: 2.15.0
+  resolution: "@grafana/faro-core@npm:2.15.0"
+  dependencies:
+    "@opentelemetry/api": "npm:^1.9.0"
+    "@opentelemetry/otlp-transformer": "npm:^0.223.0"
+  checksum: 10c0/ae9cdd25883ba01399fd8eb8336536e1070288867af8a4a0380282a48960900a9e31a05be51418f6612aa1ec599efbb091a65a62aab24795ce8fde8398eaeeab
+  languageName: node
+  linkType: hard
+
+"@grafana/faro-web-sdk@npm:2.14.0":
   version: 2.14.0
   resolution: "@grafana/faro-web-sdk@npm:2.14.0"
   dependencies:
@@ -789,11 +799,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@grafana/faro-web-tracing@npm:2.14.0":
-  version: 2.14.0
-  resolution: "@grafana/faro-web-tracing@npm:2.14.0"
+"@grafana/faro-web-sdk@npm:^2.15.0":
+  version: 2.15.0
+  resolution: "@grafana/faro-web-sdk@npm:2.15.0"
   dependencies:
-    "@grafana/faro-web-sdk": "npm:^2.14.0"
+    "@grafana/faro-core": "npm:^2.15.0"
+    ua-parser-js: "npm:1.0.41"
+    web-vitals: "npm:^6.0.0"
+  checksum: 10c0/4f5d12badba7f97b8aec9dab06e1c379d144ce28c6f9f0c327cbaed21277031768a5a845d45bd9dab20c9b7b73ff70a73c3a8419a34377db053d7cc425894b50
+  languageName: node
+  linkType: hard
+
+"@grafana/faro-web-tracing@npm:2.15.0":
+  version: 2.15.0
+  resolution: "@grafana/faro-web-tracing@npm:2.15.0"
+  dependencies:
+    "@grafana/faro-web-sdk": "npm:^2.15.0"
     "@opentelemetry/api": "npm:^1.9.0"
     "@opentelemetry/core": "npm:^2.0.0"
     "@opentelemetry/exporter-trace-otlp-http": "npm:^0.223.0"
@@ -804,7 +825,7 @@ __metadata:
     "@opentelemetry/resources": "npm:^2.0.0"
     "@opentelemetry/sdk-trace-web": "npm:^2.0.0"
     "@opentelemetry/semantic-conventions": "npm:^1.32.0"
-  checksum: 10c0/4683820af3426c41612ddbe3d511d8471d95e40e327507bbffe1dea0d87fab684a85fc771581db32764002b2e13820ac8f4ebf21b393cffe4a5c0a443550bed7
+  checksum: 10c0/7a5ef08ff80cd459e1fa7049ea8ebbb4195239360d2e74d89b1ca20a3117394eab90220395de0060c1af736aae731bb592ddb438107c249dea7915568ae338a2
   languageName: node
   linkType: hard
 
@@ -10696,7 +10717,7 @@ __metadata:
     "@envelop/opentelemetry": "npm:^10.0.1"
     "@google-cloud/storage": "npm:^8.4.0"
     "@grafana/faro-web-sdk": "npm:2.14.0"
-    "@grafana/faro-web-tracing": "npm:2.14.0"
+    "@grafana/faro-web-tracing": "npm:2.15.0"
     "@graphql-codegen/cli": "npm:^8.0.0"
     "@graphql-codegen/fragment-matcher": "npm:^8.0.0"
     "@graphql-codegen/introspection": "npm:^7.0.0"
