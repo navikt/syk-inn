@@ -59,7 +59,7 @@ export function getKnownDevFhirServers(): KnownFhirServer[] {
             issuer: 'https://fhir-dev.anitadental.no/r4',
             type: 'confidential-symmetric',
             method: 'client_secret_basic',
-            clientSecret: configuration.engramClientSecret,
+            clientSecret: configuration.anitaDentalClientSecret,
         },
         {
             name: 'Vera Clinic (test)',
