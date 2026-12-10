@@ -40,7 +40,7 @@
         "@envelop/core": "^6.0.1",
         "@envelop/opentelemetry": "^10.0.1",
         "@google-cloud/storage": "^8.4.0",
-        "@grafana/faro-web-sdk": "2.14.0",
+        "@grafana/faro-web-sdk": "2.15.0",
         "@grafana/faro-web-tracing": "2.14.0",
         "@graphql-tools/schema": "^11.0.10",
         "@hono/vercel": "^1.0.1",
