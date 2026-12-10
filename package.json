@@ -68,7 +68,7 @@
         "clsx": "^2.1.1",
         "date-fns": "^4.4.0",
         "fuse.js": "^7.5.0",
-        "graphql": "^16.15.0",
+        "graphql": "^17.1.0",
         "graphql-yoga": "^6.1.1",
         "jose": "^6.3.0",
         "motion": "^14.14.0",
