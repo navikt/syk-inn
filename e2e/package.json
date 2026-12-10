@@ -1,7 +1,7 @@
 {
     "name": "e2e",
     "dependencies": {
-        "@playwright/test": "^1.65.1",
+        "@playwright/test": "^1.65.2",
         "date-fns": "^4.4.0",
         "remeda": "^2.62.4"
     },
