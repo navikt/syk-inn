@@ -723,48 +723,36 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@google-cloud/paginator@npm:^7.0.1":
-  version: 7.1.0
-  resolution: "@google-cloud/paginator@npm:7.1.0"
+"@google-cloud/paginator@npm:^7.2.0":
+  version: 7.2.0
+  resolution: "@google-cloud/paginator@npm:7.2.0"
   dependencies:
     extend: "npm:^3.0.2"
-  checksum: 10c0/1e2fddcb871e223b52421abaf0ec1c9318d9397b8ac77fda923ee60a6a97275eade38611d909553bde7f83cc4449430196d1880de1843c562034f1ac84e25737
+  checksum: 10c0/fa4041d4b1998f6e347998438d44f1356a47a5f3b898d9516be8feaf41ce6c3f7fda0cdf104e55b5816e8f8901b9df13e180ba039468093aacc286650a8edfed
   languageName: node
   linkType: hard
 
-"@google-cloud/projectify@npm:^6.0.1":
-  version: 6.1.0
-  resolution: "@google-cloud/projectify@npm:6.1.0"
-  checksum: 10c0/6849bd1be960162eb83554109df81b5442e4696b98efb1f1205c581f965cae357854e103230ba8e2a4e871b7174edf95cdd18e0c7996bc63bb89d81518fe11ab
+"@google-cloud/promisify@npm:^6.2.0":
+  version: 6.2.1
+  resolution: "@google-cloud/promisify@npm:6.2.1"
+  checksum: 10c0/71eecf1f1d1f9b1b7748baf31a994e4017b6129318ecb9c93739f9e3d006f5008d4aa5e59e5a871d85de58914e6a51c42fb2e3ab211ca1bc1a5d84914cf6096a
   languageName: node
   linkType: hard
 
-"@google-cloud/promisify@npm:^6.0.1":
-  version: 6.1.0
-  resolution: "@google-cloud/promisify@npm:6.1.0"
-  checksum: 10c0/bd33a9bb068fd682c457d3e5461a3b2abbe1493cee3f849c30b5be692420dd9093e5ba303b0dd40e1b6a33998fcfdf4b5dd4855e09deaacb0cc178d93fa87c7e
-  languageName: node
-  linkType: hard
-
-"@google-cloud/storage@npm:^8.4.0":
-  version: 8.4.0
-  resolution: "@google-cloud/storage@npm:8.4.0"
+"@google-cloud/storage@npm:^9.0.0":
+  version: 9.0.0
+  resolution: "@google-cloud/storage@npm:9.0.0"
   dependencies:
-    "@google-cloud/paginator": "npm:^7.0.1"
-    "@google-cloud/projectify": "npm:^6.0.1"
-    "@google-cloud/promisify": "npm:^6.0.1"
-    abort-controller: "npm:^3.0.0"
+    "@google-cloud/paginator": "npm:^7.2.0"
+    "@google-cloud/promisify": "npm:^6.2.0"
     async-retry: "npm:^1.3.3"
     duplexify: "npm:^4.1.3"
     fast-xml-parser: "npm:^5.3.4"
-    gaxios: "npm:^7.1.4"
-    google-auth-library: "npm:^11.0.0"
-    html-entities: "npm:^2.5.2"
+    gaxios: "npm:^8.3.1"
+    google-auth-library: "npm:^11.3.1"
     mime: "npm:^3.0.0"
     p-limit: "npm:^3.0.1"
-    retry-request: "npm:^9.0.1"
-    teeny-request: "npm:^11.0.1"
-  checksum: 10c0/9026acfc8bde0a0b749d4b4359a378b769c6dbc22b30ed4e30e389a6e1e24b23def4836100aad4cdd1438c632e06a41a695c11016d3a50e99a37f927c716dd10
+  checksum: 10c0/f43970686362cea736f3e503449bfac70ee788250ca90a0c1876da16ea639ef339913e28490642e38fee31055596e6d8d8f5df0ab4bd893b3fc1bf29cbef46d4
   languageName: node
   linkType: hard
 
@@ -6601,17 +6589,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gaxios@npm:^7.1.4":
-  version: 7.3.1
-  resolution: "gaxios@npm:7.3.1"
-  dependencies:
-    extend: "npm:^3.0.2"
-    https-proxy-agent: "npm:^7.0.1"
-    node-fetch: "npm:^3.3.2"
-  checksum: 10c0/64719a771c5ffa631b33d18b144253596f69d98fa3123c3864f7b66947bb1406fb98a4690bd7e11c651d2ee3f57b60b23814cc4a7dbd62d043eab9fa3df60f96
-  languageName: node
-  linkType: hard
-
 "gaxios@npm:^8.3.1":
   version: 8.3.3
   resolution: "gaxios@npm:8.3.3"
@@ -6707,7 +6684,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"google-auth-library@npm:^11.0.0":
+"google-auth-library@npm:^11.3.1":
   version: 11.3.4
   resolution: "google-auth-library@npm:11.3.4"
   dependencies:
@@ -6904,13 +6881,6 @@ __metadata:
   version: 4.13.24
   resolution: "hono@npm:4.13.24"
   checksum: 10c0/63fa092bd79fd7bef9a7b184024f5caf9d796c9d256c17f48d69d5479cac76c44d59a72f831abc379e2cf86b0785035bcc1eb562b61f1f6eaaf210bb4a10f4d4
-  languageName: node
-  linkType: hard
-
-"html-entities@npm:^2.5.2":
-  version: 2.6.0
-  resolution: "html-entities@npm:2.6.0"
-  checksum: 10c0/7c8b15d9ea0cd00dc9279f61bab002ba6ca8a7a0f3c36ed2db3530a67a9621c017830d1d2c1c65beb9b8e3436ea663e9cf8b230472e0e413359399413b27c8b7
   languageName: node
   linkType: hard
 
@@ -10118,15 +10088,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"retry-request@npm:^9.0.1":
-  version: 9.1.0
-  resolution: "retry-request@npm:9.1.0"
-  dependencies:
-    extend: "npm:^3.0.2"
-  checksum: 10c0/c137a261055bea1db9e308c31021ea15659f3959657c5e2b164a9bc45d2811601a27aec57bdaeb4e701ebb00d4ce88346ac431c566c6448b9a6ba5e7143c7868
-  languageName: node
-  linkType: hard
-
 "retry@npm:0.13.1, retry@npm:^0.13.1":
   version: 0.13.1
   resolution: "retry@npm:0.13.1"
@@ -10588,15 +10549,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"stream-events@npm:^1.0.5":
-  version: 1.0.5
-  resolution: "stream-events@npm:1.0.5"
-  dependencies:
-    stubs: "npm:^3.0.0"
-  checksum: 10c0/5d235a5799a483e94ea8829526fe9d95d76460032d5e78555fe4f801949ac6a27ea2212e4e0827c55f78726b3242701768adf2d33789465f51b31ed8ebd6b086
-  languageName: node
-  linkType: hard
-
 "stream-shift@npm:^1.0.2":
   version: 1.0.3
   resolution: "stream-shift@npm:1.0.3"
@@ -10748,13 +10700,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"stubs@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "stubs@npm:3.0.0"
-  checksum: 10c0/841a4ab8c76795d34aefe129185763b55fbf2e4693208215627caea4dd62e1299423dcd96f708d3128e3dfa0e669bae2cb912e6e906d7d81eaf6493196570923
-  languageName: node
-  linkType: hard
-
 "style-to-js@npm:^1.0.0":
   version: 1.1.21
   resolution: "style-to-js@npm:1.1.21"
@@ -10833,7 +10778,7 @@ __metadata:
     "@apollo/client": "npm:^4.3.9"
     "@envelop/core": "npm:^6.0.1"
     "@envelop/opentelemetry": "npm:^10.0.1"
-    "@google-cloud/storage": "npm:^8.4.0"
+    "@google-cloud/storage": "npm:^9.0.0"
     "@grafana/faro-web-sdk": "npm:2.14.0"
     "@grafana/faro-web-tracing": "npm:2.14.0"
     "@graphql-codegen/cli": "npm:^8.0.0"
@@ -11033,18 +10978,6 @@ __metadata:
   dependencies:
     bintrees: "npm:1.0.2"
   checksum: 10c0/16b8c0b9c195a5c697b394ede0eb64341cbdceea58ff233f7b422a835c994988f51707d29df61292a505b7888650ec05e8bbb318463b799e263dc4767e76a1d0
-  languageName: node
-  linkType: hard
-
-"teeny-request@npm:^11.0.1":
-  version: 11.1.1
-  resolution: "teeny-request@npm:11.1.1"
-  dependencies:
-    http-proxy-agent: "npm:^7.0.0"
-    https-proxy-agent: "npm:^7.0.1"
-    node-fetch: "npm:^3.3.2"
-    stream-events: "npm:^1.0.5"
-  checksum: 10c0/ee04c0d3c3376c8b1634f5c5ad311cfda613426b697b8f057f923d14874847564c7bb035c1665963c314a6e81ab980b438f337f7b60588118252ad2d98f9ead7
   languageName: node
   linkType: hard
 
