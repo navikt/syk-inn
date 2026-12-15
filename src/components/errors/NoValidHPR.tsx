@@ -4,6 +4,10 @@ import { BodyShort, Button, Heading } from '@navikt/ds-react'
 import { PageBlock } from '@navikt/ds-react/Page'
 import React, { ReactElement } from 'react'
 
+/**
+ * TODO: Her må vi håndeter diff i HPR mellom FHIR og HelseID forskjellig fra manglende HPR i FHIR
+ * oooog fra manglende HPR i HelseID.
+ */
 export function NoValidHPR(): ReactElement {
     return (
         <PageBlock as="main" width="xl" gutters className="pt-4">
@@ -12,8 +16,8 @@ export function NoValidHPR(): ReactElement {
                     Din bruker har ikke et gyldig HPR-nummer
                 </Heading>
                 <BodyShort spacing>
-                    For å bruke denne løsningen må brukeren din ha et gyldig HPR-nummer registrert på brukeren din i
-                    EPJ-systemet ditt.
+                    For å bruke denne løsningen må brukeren din ha et gyldig HPR-nummer registrert i HPR-registeret.
+                    Dette er et krav for å kunne bruke løsningen.
                 </BodyShort>
                 <BodyShort spacing>
                     Du kan prøve å gjenåpne applikasjonen fra ditt journalsystem, eller kontakte din systemleverandør

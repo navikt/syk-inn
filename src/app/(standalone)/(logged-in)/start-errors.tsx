@@ -5,7 +5,6 @@ import { PageBlock } from '@navikt/ds-react/Page'
 import React, { ReactElement } from 'react'
 
 import { LegeOgBehandlerTelefonen } from '#components/help/LegeOgBehandlerTelefonen'
-import { kategorinavn } from '#data-layer/common/kodeverk'
 
 export function NoBehandlerError(): ReactElement {
     return (
@@ -29,54 +28,6 @@ export function NoBehandlerError(): ReactElement {
                         Last siden på nytt
                     </Button>
                 </div>
-            </div>
-        </PageBlock>
-    )
-}
-
-type Props = { type: 'IKKE_SYKMELDINGSRETT' | 'SUSPENDERT'; helsepersonellkategori: string[]; grunn: string[] }
-
-export function NoSykmeldingsrett({ type, helsepersonellkategori, grunn }: Props): ReactElement {
-    const kategorier = helsepersonellkategori.map((kode) => kategorinavn.get(kode) ?? kode)
-    const kategoriliste = new Intl.ListFormat('nb-NO', { type: 'conjunction' }).format(kategorier)
-
-    let tekst
-    switch (type) {
-        case 'IKKE_SYKMELDINGSRETT':
-            tekst = (
-                <>
-                    Du er ikke registrert som lege, tannlege, kiropraktor eller manuellterapeut.
-                    {kategoriliste && (
-                        <>
-                            <br />
-                            Registrert som: {kategoriliste}
-                        </>
-                    )}
-                </>
-            )
-            break
-        case 'SUSPENDERT':
-            tekst = (
-                <>
-                    Sykmeldingsretten din er suspendert.
-                    {grunn.length > 0 && (
-                        <>
-                            <br />
-                            Begrunnelse: {grunn.join('; ')}
-                        </>
-                    )}
-                </>
-            )
-            break
-    }
-
-    return (
-        <PageBlock as="main" width="xl" gutters className="pt-4">
-            <div className="max-w-prose">
-                <Heading size="large" spacing>
-                    Du har ikke sykmeldingsrett
-                </Heading>
-                <BodyShort spacing>{tekst} </BodyShort>
             </div>
         </PageBlock>
     )

@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import React, { ReactElement } from 'react'
 
 import { NoValidHPR } from '#components/errors/NoValidHPR'
+import { NoSykmeldingsrett } from '#components/errors/TilgangskontrollErrors'
 import { DemoHeader } from '#components/user-warnings/DemoHeader'
 import { LoggedOutWarning } from '#components/user-warnings/LoggedOutWarning'
 import { NonPilotUserWarning } from '#components/user-warnings/NonPilotUserWarning'
@@ -11,6 +12,7 @@ import { HelseIdPaths } from '#core/providers/ModePaths'
 import { HelseIdModeProvider } from '#core/providers/Modes'
 import { Providers } from '#core/providers/Providers'
 import { behandlerApiClient } from '#core/services/behandler/behandler-api-clients'
+import { IngenTilgang } from '#core/services/behandler/behandler-api-schema'
 import { hasAcceptedBruksvilkar } from '#core/services/bruksvilkar/bruksvilkar-service'
 import { ToggleProvider } from '#core/toggles/context'
 import { getFlag, getUserlessToggles, getUserToggles, toToggleMap, UnleashClient } from '#core/toggles/unleash'
@@ -21,7 +23,7 @@ import { isDemo, isLocal } from '#lib/env'
 import { failSpan, spanServerAsync } from '#lib/otel/server'
 import metrics from '#lib/prometheus/metrics'
 
-import { InternalError, NoBehandlerError, NoSykmeldingsrett } from './start-errors'
+import { InternalError, NoBehandlerError } from './start-errors'
 
 async function StandaloneLoggedInLayout({ children }: LayoutProps<'/'>): Promise<ReactElement> {
     const rootData = await getRootStandaloneData()
@@ -60,11 +62,7 @@ async function StandaloneLoggedInLayout({ children }: LayoutProps<'/'>): Promise
                 return (
                     <>
                         {(isLocal || isDemo) && <DemoHeader />}
-                        <NoSykmeldingsrett
-                            type={rootData.type}
-                            grunn={rootData.grunn}
-                            helsepersonellkategori={rootData.helsepersonellkategori}
-                        />
+                        <NoSykmeldingsrett access={rootData.access} />
                     </>
                 )
         }
@@ -92,9 +90,7 @@ type RootStandaloneData =
       }
     | {
           error: 'NO_SYKMELDINGSRETT'
-          type: 'IKKE_SYKMELDINGSRETT' | 'SUSPENDERT'
-          helsepersonellkategori: string[]
-          grunn: string[]
+          access: IngenTilgang
       }
     | {
           behandler: { navn: string; hpr: string }
@@ -136,12 +132,10 @@ async function getRootStandaloneData(): Promise<RootStandaloneData> {
             return { error: 'INTERNAL_ERROR' }
         }
 
-        if (sykmeldingsrett.type === 'SUSPENDERT' || sykmeldingsrett.type === 'IKKE_SYKMELDINGSRETT') {
+        if (sykmeldingsrett.type !== 'SYKMELDINGSRETT') {
             return {
                 error: 'NO_SYKMELDINGSRETT',
-                type: sykmeldingsrett.type,
-                helsepersonellkategori: sykmeldingsrett.helsepersonellkategori,
-                grunn: sykmeldingsrett.type === 'SUSPENDERT' ? sykmeldingsrett.grunn.map(({ tekst }) => tekst) : [],
+                access: sykmeldingsrett,
             } satisfies RootStandaloneData
         }
 

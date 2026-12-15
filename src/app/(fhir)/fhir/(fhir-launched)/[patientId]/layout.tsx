@@ -3,7 +3,9 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import React, { ReactElement } from 'react'
 
+import { InternalError } from '#components/errors/InternalErrors'
 import { NoValidHPR } from '#components/errors/NoValidHPR'
+import { NoSykmeldingsrett } from '#components/errors/TilgangskontrollErrors'
 import { FeedbackButton } from '#components/feedback/FeedbackButton'
 import { LoggedOutWarning } from '#components/user-warnings/LoggedOutWarning'
 import { getHelseIdBehandler, validateHelseIdAccessToken } from '#core/auth/helseid/helseid'
@@ -12,6 +14,7 @@ import { FhirModeProvider } from '#core/providers/Modes'
 import { Providers } from '#core/providers/Providers'
 import { AutoPatient } from '#core/redux/reducers/ny-sykmelding/patient'
 import { behandlerApiClient } from '#core/services/behandler/behandler-api-clients'
+import { IngenTilgang } from '#core/services/behandler/behandler-api-schema'
 import { hasAcceptedBruksvilkar } from '#core/services/bruksvilkar/bruksvilkar-service'
 import { ToggleProvider } from '#core/toggles/context'
 import { getFlag, getUserToggles, toToggleMap } from '#core/toggles/unleash'
@@ -22,13 +25,7 @@ import { isDemo, isDevGcp, isLocal } from '#lib/env'
 import { failSpan, spanServerAsync } from '#lib/otel/server'
 import metrics from '#lib/prometheus/metrics'
 
-import {
-    InternalError,
-    NoHelseIdInFhirSession,
-    NoPractitionerSession,
-    NoSykmeldingsrett,
-    NoValidPatient,
-} from './launched-errors'
+import { NoHelseIdInFhirSession, NoPractitionerSession, NoValidPatient } from './launched-errors'
 
 /**
  * Any FHIR launched session requires a practitioner with a valid HPR, and a patient with a valid ident.
@@ -56,13 +53,7 @@ async function LaunchedLayout({ children, params }: LayoutProps<'/fhir/[patientI
             case 'NO_PATIENT':
                 return <NoValidPatient />
             case 'NO_SYKMELDINGSRETT':
-                return (
-                    <NoSykmeldingsrett
-                        type={rootFhirData.type}
-                        helsepersonellkategori={rootFhirData.helsepersonellkategori}
-                        grunn={rootFhirData.grunn}
-                    />
-                )
+                return <NoSykmeldingsrett access={rootFhirData.access} />
         }
     }
 
@@ -93,9 +84,7 @@ type RootFhirData =
       }
     | {
           error: 'NO_SYKMELDINGSRETT'
-          type: 'IKKE_SYKMELDINGSRETT' | 'SUSPENDERT'
-          helsepersonellkategori: string[]
-          grunn: string[]
+          access: IngenTilgang
       }
     | {
           pasient: AutoPatient
@@ -146,12 +135,10 @@ async function getRootFhirData(currentPatientId: string): Promise<RootFhirData> 
             return { error: 'INTERNAL_ERROR' }
         }
 
-        if (sykmeldingsrett.type === 'SUSPENDERT' || sykmeldingsrett.type === 'IKKE_SYKMELDINGSRETT') {
+        if (sykmeldingsrett.type !== 'SYKMELDINGSRETT') {
             return {
                 error: 'NO_SYKMELDINGSRETT',
-                type: sykmeldingsrett.type,
-                helsepersonellkategori: sykmeldingsrett.helsepersonellkategori,
-                grunn: sykmeldingsrett.type === 'SUSPENDERT' ? sykmeldingsrett.grunn.map(({ tekst }) => tekst) : [],
+                access: sykmeldingsrett,
             } satisfies RootFhirData
         }
 
