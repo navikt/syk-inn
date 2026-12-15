@@ -2,7 +2,8 @@ import { ReadyClient } from '@navikt/smart-on-fhir/smart'
 import { YogaInitialContext } from 'graphql-yoga'
 import { GraphQLError } from 'graphql/error'
 
-import { validateHelseIdAccessToken } from '#core/auth/helseid/helseid'
+import { getHelseIdBehandler, validateHelseIdAccessToken } from '#core/auth/helseid/helseid'
+import { behandlerApiClient } from '#core/services/behandler/behandler-api-clients'
 import { failSpan, spanServerAsync } from '#lib/otel/server'
 
 import { assertIsPilotUser } from '../common/pilot-user-utils'
@@ -36,6 +37,21 @@ export const createFhirResolverContext = async (context: YogaInitialContext): Pr
         const behandler = await fhirResourcesService.getBehandler(client)
         if (isResourceError(behandler)) {
             failSpan(span, `No valid HPR or request failed: ${behandler.error}`)
+            throw NoSmartSession()
+        }
+
+        const helseIdBehandler = await getHelseIdBehandler()
+        if (behandler.hpr !== helseIdBehandler?.hpr) {
+            failSpan(span, 'HPR mismatch between FHIR and HelseID')
+            throw NoSmartSession()
+        }
+
+        const sykmeldingsrett = await behandlerApiClient.getBehandlerSykmeldingsrett(behandler.hpr)
+        if ('errorType' in sykmeldingsrett) {
+            failSpan.silently(span, `Unable to tsm-behandler: ${sykmeldingsrett.errorType}`)
+            throw NoSmartSession()
+        }
+        if (sykmeldingsrett.type === 'SUSPENDERT' || sykmeldingsrett.type === 'IKKE_SYKMELDINGSRETT') {
             throw NoSmartSession()
         }
 

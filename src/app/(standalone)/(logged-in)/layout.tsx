@@ -10,6 +10,7 @@ import { getHelseIdBehandler, validateHelseIdAccessToken } from '#core/auth/hels
 import { HelseIdPaths } from '#core/providers/ModePaths'
 import { HelseIdModeProvider } from '#core/providers/Modes'
 import { Providers } from '#core/providers/Providers'
+import { behandlerApiClient } from '#core/services/behandler/behandler-api-clients'
 import { hasAcceptedBruksvilkar } from '#core/services/bruksvilkar/bruksvilkar-service'
 import { ToggleProvider } from '#core/toggles/context'
 import { getFlag, getUserlessToggles, getUserToggles, toToggleMap, UnleashClient } from '#core/toggles/unleash'
@@ -17,16 +18,23 @@ import { HydratePersistedUserFromSession } from '#data-layer/helseid/persistent-
 import { LazyDevTools } from '#dev/tools/LazyDevTools'
 import { HelseIdHeader } from '#features/helseid/HelseIdHeader'
 import { isDemo, isLocal } from '#lib/env'
-import { spanServerAsync } from '#lib/otel/server'
+import { failSpan, spanServerAsync } from '#lib/otel/server'
 import metrics from '#lib/prometheus/metrics'
 
-import { NoBehandlerError } from './start-errors'
+import { InternalError, NoBehandlerError, NoSykmeldingsrett } from './start-errors'
 
 async function StandaloneLoggedInLayout({ children }: LayoutProps<'/'>): Promise<ReactElement> {
     const rootData = await getRootStandaloneData()
 
     if ('error' in rootData) {
         switch (rootData.error) {
+            case 'INTERNAL_ERROR':
+                return (
+                    <>
+                        {(isLocal || isDemo) && <DemoHeader />}
+                        <InternalError />
+                    </>
+                )
             case 'NO_HPR':
                 return (
                     <>
@@ -46,6 +54,17 @@ async function StandaloneLoggedInLayout({ children }: LayoutProps<'/'>): Promise
                     <>
                         {(isLocal || isDemo) && <DemoHeader />}
                         <NonPilotUserWarning />
+                    </>
+                )
+            case 'NO_SYKMELDINGSRETT':
+                return (
+                    <>
+                        {(isLocal || isDemo) && <DemoHeader />}
+                        <NoSykmeldingsrett
+                            type={rootData.type}
+                            grunn={rootData.grunn}
+                            helsepersonellkategori={rootData.helsepersonellkategori}
+                        />
                     </>
                 )
         }
@@ -69,7 +88,13 @@ async function StandaloneLoggedInLayout({ children }: LayoutProps<'/'>): Promise
 
 type RootStandaloneData =
     | {
-          error: 'NO_HPR' | 'NO_SESSION' | 'NON_PILOT_USER'
+          error: 'NO_HPR' | 'NO_SESSION' | 'NON_PILOT_USER' | 'INTERNAL_ERROR'
+      }
+    | {
+          error: 'NO_SYKMELDINGSRETT'
+          type: 'IKKE_SYKMELDINGSRETT' | 'SUSPENDERT'
+          helsepersonellkategori: string[]
+          grunn: string[]
       }
     | {
           behandler: { navn: string; hpr: string }
@@ -103,6 +128,21 @@ async function getRootStandaloneData(): Promise<RootStandaloneData> {
             metrics.appLoadErrorsTotal.inc({ mode: 'HelseID', error_type: 'NO_HPR' })
 
             return { error: 'NO_HPR' }
+        }
+
+        const sykmeldingsrett = await behandlerApiClient.getBehandlerSykmeldingsrett(behandler.hpr)
+        if ('errorType' in sykmeldingsrett) {
+            failSpan.silently(span, `Unable to tsm-behandler: ${sykmeldingsrett.errorType}`)
+            return { error: 'INTERNAL_ERROR' }
+        }
+
+        if (sykmeldingsrett.type === 'SUSPENDERT' || sykmeldingsrett.type === 'IKKE_SYKMELDINGSRETT') {
+            return {
+                error: 'NO_SYKMELDINGSRETT',
+                type: sykmeldingsrett.type,
+                helsepersonellkategori: sykmeldingsrett.helsepersonellkategori,
+                grunn: sykmeldingsrett.type === 'SUSPENDERT' ? sykmeldingsrett.grunn.map(({ tekst }) => tekst) : [],
+            } satisfies RootStandaloneData
         }
 
         metrics.appLoadsTotal.inc({ hpr: behandler.hpr, mode: 'HelseID' })

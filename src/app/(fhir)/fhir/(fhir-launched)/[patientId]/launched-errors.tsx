@@ -5,7 +5,9 @@ import { BodyShort, Button, Heading, List } from '@navikt/ds-react'
 import { PageBlock } from '@navikt/ds-react/Page'
 import React, { ReactElement } from 'react'
 
+import { LegeOgBehandlerTelefonen } from '#components/help/LegeOgBehandlerTelefonen'
 import { SessionIdInfo } from '#components/help/SessionIdInfo'
+import { kategorinavn } from '#data-layer/common/kodeverk'
 import { isDevGcp } from '#lib/env'
 
 export function NoPractitionerSession(): ReactElement {
@@ -83,6 +85,70 @@ export function NoValidPatient(): ReactElement {
             {isDevGcp && (
                 <DevGcpErrorInfo why="Dette betyr at FHIR API-et klarte ikke å gi oss en gyldig pasient. Mest sannsynligvis en intern feil hos EPJ, eventuelt ugyldig struktur (mindre sannsynlig)." />
             )}
+        </PageBlock>
+    )
+}
+
+type Props = { type: 'IKKE_SYKMELDINGSRETT' | 'SUSPENDERT'; helsepersonellkategori: string[]; grunn: string[] }
+
+export function NoSykmeldingsrett({ type, helsepersonellkategori, grunn }: Props): ReactElement {
+    const kategorier = helsepersonellkategori.map((kode) => kategorinavn.get(kode) ?? kode)
+    const kategoriliste = new Intl.ListFormat('nb-NO', { type: 'conjunction' }).format(kategorier)
+
+    let tekst
+    switch (type) {
+        case 'IKKE_SYKMELDINGSRETT':
+            tekst = (
+                <>
+                    Du er ikke registrert som lege, tannlege, kiropraktor eller manuellterapeut.
+                    {kategoriliste && (
+                        <>
+                            <br />
+                            Registrert som: {kategoriliste}
+                        </>
+                    )}
+                </>
+            )
+            break
+        case 'SUSPENDERT':
+            tekst = (
+                <>
+                    Sykmeldingsretten din er suspendert.
+                    {grunn.length > 0 && (
+                        <>
+                            <br />
+                            Begrunnelse: {grunn.join('; ')}
+                        </>
+                    )}
+                </>
+            )
+            break
+    }
+
+    return (
+        <PageBlock as="main" width="xl" gutters className="pt-4">
+            <div className="max-w-prose">
+                <Heading size="large" spacing>
+                    Du har ikke sykmeldingsrett
+                </Heading>
+                <BodyShort spacing>{tekst} </BodyShort>
+            </div>
+            {isDevGcp && <DevGcpErrorInfo why="Behandler har ikke sykmeldingsrett" />}
+        </PageBlock>
+    )
+}
+
+export function InternalError(): ReactElement {
+    return (
+        <PageBlock as="main" width="xl" gutters className="pt-4">
+            <div className="max-w-prose">
+                <Heading size="large" spacing>
+                    Oi! Her har det skjedd en midlertidig feil
+                </Heading>
+                <BodyShort spacing>Dette tyder på et midlertidig problem hos Nav</BodyShort>
+                <LegeOgBehandlerTelefonen />
+            </div>
+            {isDevGcp && <DevGcpErrorInfo why="Behandler har ikke sykmeldingsrett" />}
         </PageBlock>
     )
 }
