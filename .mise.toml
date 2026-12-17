@@ -1,3 +1,6 @@
 [tools]
-node = { version = "26", postinstall = "corepack enable" }
+node = "26"
 typst = "0.15.1"
+
+[settings]
+idiomatic_version_file_enable_tools = ["yarn"]

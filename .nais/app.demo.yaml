@@ -28,6 +28,9 @@ spec:
     - emptyDir:
         medium: Memory
       mountPath: /app/.next/cache
+    - emptyDir:
+        medium: Memory
+      mountPath: /app/fake-bucket-pdfs
   accessPolicy:
     outbound:
       external:

@@ -72,8 +72,8 @@ med som kontekst for konsultasjonen.
   FHIR referansen til Condition, f.eks. Condition/unik-uuid-1234.
   [Dersom begge er til stede foretrekkes literal reference](https://www.hl7.org/fhir/R4/references.html#logical).
 - Class kan brukes til å skille fysisk og virtuell konsultasjon etter norsk kodeverk. For v3-ActCode
-  er AMB (pasienten er fysisk til stede) og VR (virtuelt) aktuelle verdier. Den eneste konsultasjonsformen
-  VR ikke dekker er skriftlig digital kontakt.
-- Encounter.class kontrolleres ikke da den ikke har noen betydning for sykmeldingen, men verdien er påkrevd
-  i FHIR versjon R4. I FHIR versjon R5 er verdiens kardinalitet redusert fra 1 til 0 og kan derfor bli
-  fjernet når R5 tas i bruk.
+  er AMB (pasienten er fysisk til stede) og VR (virtuelt) aktuelle verdier. Den eneste
+  konsultasjonsformen VR ikke dekker er skriftlig digital kontakt.
+- Encounter.class kontrolleres ikke da den ikke har noen betydning for sykmeldingen, men verdien er
+  påkrevd i FHIR versjon R4. I FHIR versjon R5 er verdiens kardinalitet redusert fra 1 til 0 og kan
+  derfor bli fjernet når R5 tas i bruk.
