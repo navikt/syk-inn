@@ -1,11 +1,10 @@
-import { logger } from '@navikt/next-logger'
 import texas from '@navikt/texas'
 import * as z from 'zod'
 
 import { bundledEnv, getServerEnv } from '#lib/env'
 import { failSpan, spanServerAsync } from '#lib/otel/server'
 
-type ValidAPI = 'syk-inn-api' | 'tsm-pdl-cache'
+type ValidAPI = 'syk-inn-api' | 'tsm-pdl-cache' | 'tsm-behandler'
 
 type ApiConfig = {
     namespace: string
@@ -14,6 +13,7 @@ type ApiConfig = {
 const internalApis: Record<ValidAPI, ApiConfig> = {
     'syk-inn-api': { namespace: 'tsm' },
     'tsm-pdl-cache': { namespace: 'tsm' },
+    'tsm-behandler': { namespace: 'tsm' },
 }
 
 type ErrorTypes = 'TOKEN_EXCHANGE_FAILED' | 'API_CALL_FAILED' | 'API_BODY_INVALID'
@@ -102,7 +102,6 @@ export async function fetchInternalAPI<
         const parsed = responseSchema.safeParse(result)
 
         if (!parsed.success) {
-            logger.info(result)
             failSpan(
                 span,
                 'Invalid API response body',

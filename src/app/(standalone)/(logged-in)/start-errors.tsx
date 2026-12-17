@@ -4,6 +4,8 @@ import { BodyShort, Button, Heading } from '@navikt/ds-react'
 import { PageBlock } from '@navikt/ds-react/Page'
 import React, { ReactElement } from 'react'
 
+import { LegeOgBehandlerTelefonen } from '#components/help/LegeOgBehandlerTelefonen'
+
 export function NoBehandlerError(): ReactElement {
     return (
         <PageBlock as="main" width="xl" gutters className="pt-4">
@@ -26,6 +28,20 @@ export function NoBehandlerError(): ReactElement {
                         Last siden på nytt
                     </Button>
                 </div>
+            </div>
+        </PageBlock>
+    )
+}
+
+export function InternalError(): ReactElement {
+    return (
+        <PageBlock as="main" width="xl" gutters className="pt-4">
+            <div className="max-w-prose">
+                <Heading size="large" spacing>
+                    Oi! Her har det skjedd en midlertidig feil
+                </Heading>
+                <BodyShort spacing>Dette tyder på et midlertidig problem hos Nav</BodyShort>
+                <LegeOgBehandlerTelefonen />
             </div>
         </PageBlock>
     )

@@ -1,6 +1,7 @@
 import { YogaInitialContext } from 'graphql-yoga'
 
 import { getHelseIdBehandler, validateHelseIdAccessToken } from '#core/auth/helseid/helseid'
+import { behandlerApiClient } from '#core/services/behandler/behandler-api-clients'
 import { failSpan, spanServerAsync } from '#lib/otel/server'
 
 import { assertIsPilotUser } from '../common/pilot-user-utils'
@@ -24,6 +25,15 @@ export const createHelseIdResolverContext = async (context: YogaInitialContext):
         const behandler = await getHelseIdBehandler()
         if (behandler?.hpr == null) {
             failSpan(span, 'Behandler without HPR (HelseID)')
+            throw NoHelseIdSession()
+        }
+
+        const sykmeldingsrett = await behandlerApiClient.getBehandlerSykmeldingsrett(behandler.hpr)
+        if ('errorType' in sykmeldingsrett) {
+            failSpan.silently(span, `Unable to tsm-behandler: ${sykmeldingsrett.errorType}`)
+            throw NoHelseIdSession()
+        }
+        if (sykmeldingsrett.type === 'SUSPENDERT' || sykmeldingsrett.type === 'IKKE_SYKMELDINGSRETT') {
             throw NoHelseIdSession()
         }
 

@@ -3,7 +3,9 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import React, { ReactElement } from 'react'
 
+import { InternalError } from '#components/errors/InternalErrors'
 import { NoValidHPR } from '#components/errors/NoValidHPR'
+import { NoSykmeldingsrett } from '#components/errors/TilgangskontrollErrors'
 import { FeedbackButton } from '#components/feedback/FeedbackButton'
 import { LoggedOutWarning } from '#components/user-warnings/LoggedOutWarning'
 import { getHelseIdBehandler, validateHelseIdAccessToken } from '#core/auth/helseid/helseid'
@@ -11,6 +13,8 @@ import { createFhirPaths } from '#core/providers/ModePaths'
 import { FhirModeProvider } from '#core/providers/Modes'
 import { Providers } from '#core/providers/Providers'
 import { AutoPatient } from '#core/redux/reducers/ny-sykmelding/patient'
+import { behandlerApiClient } from '#core/services/behandler/behandler-api-clients'
+import { IngenTilgang } from '#core/services/behandler/behandler-api-schema'
 import { hasAcceptedBruksvilkar } from '#core/services/bruksvilkar/bruksvilkar-service'
 import { ToggleProvider } from '#core/toggles/context'
 import { getFlag, getUserToggles, toToggleMap } from '#core/toggles/unleash'
@@ -38,6 +42,8 @@ async function LaunchedLayout({ children, params }: LayoutProps<'/fhir/[patientI
         metrics.appLoadErrorsTotal.inc({ mode: 'FHIR', error_type: rootFhirData.error })
 
         switch (rootFhirData.error) {
+            case 'INTERNAL_ERROR':
+                return <InternalError />
             case 'NO_HPR':
                 return <NoValidHPR />
             case 'NO_SESSION':
@@ -46,6 +52,8 @@ async function LaunchedLayout({ children, params }: LayoutProps<'/fhir/[patientI
                 return <NoHelseIdInFhirSession />
             case 'NO_PATIENT':
                 return <NoValidPatient />
+            case 'NO_SYKMELDINGSRETT':
+                return <NoSykmeldingsrett access={rootFhirData.access} />
         }
     }
 
@@ -72,7 +80,11 @@ async function LaunchedLayout({ children, params }: LayoutProps<'/fhir/[patientI
 
 type RootFhirData =
     | {
-          error: 'NO_HPR' | 'NO_SESSION' | 'NO_HELSEID' | 'NO_PATIENT'
+          error: 'NO_HPR' | 'NO_SESSION' | 'NO_HELSEID' | 'NO_PATIENT' | 'INTERNAL_ERROR'
+      }
+    | {
+          error: 'NO_SYKMELDINGSRETT'
+          access: IngenTilgang
       }
     | {
           pasient: AutoPatient
@@ -112,12 +124,22 @@ async function getRootFhirData(currentPatientId: string): Promise<RootFhirData> 
         }
 
         const helseIdBehandler = await getHelseIdBehandler()
-        if (behandler.hpr === helseIdBehandler?.hpr) {
-            logger.info(`HPR matches between FHIR practitioner and HelseID`)
-        } else {
-            logger.error(
-                `HPR mismatch between FHIR practitioner (${behandler.hpr}) and HelseID (${helseIdBehandler?.hpr})`,
-            )
+        if (behandler.hpr !== helseIdBehandler?.hpr) {
+            failSpan.silently(span, 'HPR mismatch between FHIR and HelseID')
+            return { error: 'NO_HPR' }
+        }
+
+        const sykmeldingsrett = await behandlerApiClient.getBehandlerSykmeldingsrett(behandler.hpr)
+        if ('errorType' in sykmeldingsrett) {
+            failSpan.silently(span, `Unable to tsm-behandler: ${sykmeldingsrett.errorType}`)
+            return { error: 'INTERNAL_ERROR' }
+        }
+
+        if (sykmeldingsrett.type !== 'SYKMELDINGSRETT') {
+            return {
+                error: 'NO_SYKMELDINGSRETT',
+                access: sykmeldingsrett,
+            } satisfies RootFhirData
         }
 
         metrics.appLoadsTotal.inc({ hpr: behandler.hpr, mode: 'FHIR' })

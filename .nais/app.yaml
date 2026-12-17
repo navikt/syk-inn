@@ -58,6 +58,7 @@ spec:
       rules:
         - application: syk-inn-api
         - application: tsm-pdl-cache
+        - application: tsm-behandler
         # Team Logs: https://docs.nais.io/observability/logging/how-to/team-logs/
         - application: logging
           namespace: nais-system
