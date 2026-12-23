@@ -110,7 +110,7 @@
         "@vitest/coverage-v8": "5.1.2",
         "asciichart": "^1.5.25",
         "concurrently": "^10.1.0",
-        "hono": "^4.13.24",
+        "hono": "^4.13.26",
         "husky": "^9.1.7",
         "kafkajs": "^2.2.4",
         "knip": "^6.53.0",
