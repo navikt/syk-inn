@@ -608,30 +608,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@envelop/on-resolve@npm:^8.0.1":
-  version: 8.0.1
-  resolution: "@envelop/on-resolve@npm:8.0.1"
+"@envelop/on-resolve@npm:^8.0.2":
+  version: 8.0.2
+  resolution: "@envelop/on-resolve@npm:8.0.2"
   dependencies:
     "@whatwg-node/promise-helpers": "npm:^2.0.2"
   peerDependencies:
-    "@envelop/core": ^6.0.1
+    "@envelop/core": ^6.0.2
     graphql: ^16.0.0 || ^17.0.0
-  checksum: 10c0/395c1c6718714ec28018387c3a0f6f2df011c080fd74a6ce27c8ecf7a509c8feaa9084c1ec56b5f8fe81aaf85e2de90402ae13ea89ae767adb62cffc41c40764
+  checksum: 10c0/c20dfebbe1803b76303a61065f6a1b3e19e3290479feba0b4fd145f43ca5c8d252c2121384edc51b2356adb18460678a41c958f7241d43e7292df06dc9703738
   languageName: node
   linkType: hard
 
-"@envelop/opentelemetry@npm:^10.0.1":
-  version: 10.0.1
-  resolution: "@envelop/opentelemetry@npm:10.0.1"
+"@envelop/opentelemetry@npm:^10.0.2":
+  version: 10.0.2
+  resolution: "@envelop/opentelemetry@npm:10.0.2"
   dependencies:
-    "@envelop/on-resolve": "npm:^8.0.1"
+    "@envelop/on-resolve": "npm:^8.0.2"
     "@opentelemetry/api": "npm:^1.8.0"
     "@opentelemetry/sdk-trace-base": "npm:^1.11.0"
     tslib: "npm:^2.5.0"
   peerDependencies:
-    "@envelop/core": ^6.0.1
+    "@envelop/core": ^6.0.2
     graphql: ^16.0.0 || ^17.0.0
-  checksum: 10c0/5dc1d968d5f10bd80ba15bb6f967f979b4614424ad668c96f6d656dcf91b9ecaed7e95176302bcc9b551f787e155c2632c05b8a1ef521b825f18e976be57e4ec
+  checksum: 10c0/c3330da67eee92c511d4363cc31c45ad15691c40d6ad22b00291e14d0df2a33904b5f99ec89214b1c6eb8656bdb17e637219a79140f271e6b018af4c86ad2c9c
   languageName: node
   linkType: hard
 
@@ -10832,7 +10832,7 @@ __metadata:
   dependencies:
     "@apollo/client": "npm:^4.3.9"
     "@envelop/core": "npm:^6.0.1"
-    "@envelop/opentelemetry": "npm:^10.0.1"
+    "@envelop/opentelemetry": "npm:^10.0.2"
     "@google-cloud/storage": "npm:^8.4.0"
     "@grafana/faro-web-sdk": "npm:2.14.0"
     "@grafana/faro-web-tracing": "npm:2.14.0"
