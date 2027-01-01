@@ -4765,58 +4765,66 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-darwin-arm64@npm:2.6.0":
-  version: 2.6.0
-  resolution: "@valkey/valkey-glide-darwin-arm64@npm:2.6.0"
+"@valkey/valkey-glide-darwin-arm64@npm:2.7.0":
+  version: 2.7.0
+  resolution: "@valkey/valkey-glide-darwin-arm64@npm:2.7.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-darwin-x64@npm:2.6.0":
-  version: 2.6.0
-  resolution: "@valkey/valkey-glide-darwin-x64@npm:2.6.0"
+"@valkey/valkey-glide-darwin-x64@npm:2.7.0":
+  version: 2.7.0
+  resolution: "@valkey/valkey-glide-darwin-x64@npm:2.7.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-linux-arm64-gnu@npm:2.6.0":
-  version: 2.6.0
-  resolution: "@valkey/valkey-glide-linux-arm64-gnu@npm:2.6.0"
+"@valkey/valkey-glide-linux-arm64-gnu@npm:2.7.0":
+  version: 2.7.0
+  resolution: "@valkey/valkey-glide-linux-arm64-gnu@npm:2.7.0"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-linux-arm64-musl@npm:2.6.0":
-  version: 2.6.0
-  resolution: "@valkey/valkey-glide-linux-arm64-musl@npm:2.6.0"
+"@valkey/valkey-glide-linux-arm64-musl@npm:2.7.0":
+  version: 2.7.0
+  resolution: "@valkey/valkey-glide-linux-arm64-musl@npm:2.7.0"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-linux-x64-gnu@npm:2.6.0":
-  version: 2.6.0
-  resolution: "@valkey/valkey-glide-linux-x64-gnu@npm:2.6.0"
+"@valkey/valkey-glide-linux-x64-gnu@npm:2.7.0":
+  version: 2.7.0
+  resolution: "@valkey/valkey-glide-linux-x64-gnu@npm:2.7.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide-linux-x64-musl@npm:2.6.0":
-  version: 2.6.0
-  resolution: "@valkey/valkey-glide-linux-x64-musl@npm:2.6.0"
+"@valkey/valkey-glide-linux-x64-musl@npm:2.7.0":
+  version: 2.7.0
+  resolution: "@valkey/valkey-glide-linux-x64-musl@npm:2.7.0"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@valkey/valkey-glide@npm:^2.6.0":
-  version: 2.6.0
-  resolution: "@valkey/valkey-glide@npm:2.6.0"
+"@valkey/valkey-glide-win32-x64-msvc@npm:2.7.0":
+  version: 2.7.0
+  resolution: "@valkey/valkey-glide-win32-x64-msvc@npm:2.7.0"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@valkey/valkey-glide@npm:^2.7.0":
+  version: 2.7.0
+  resolution: "@valkey/valkey-glide@npm:2.7.0"
   dependencies:
-    "@valkey/valkey-glide-darwin-arm64": "npm:2.6.0"
-    "@valkey/valkey-glide-darwin-x64": "npm:2.6.0"
-    "@valkey/valkey-glide-linux-arm64-gnu": "npm:2.6.0"
-    "@valkey/valkey-glide-linux-arm64-musl": "npm:2.6.0"
-    "@valkey/valkey-glide-linux-x64-gnu": "npm:2.6.0"
-    "@valkey/valkey-glide-linux-x64-musl": "npm:2.6.0"
+    "@valkey/valkey-glide-darwin-arm64": "npm:2.7.0"
+    "@valkey/valkey-glide-darwin-x64": "npm:2.7.0"
+    "@valkey/valkey-glide-linux-arm64-gnu": "npm:2.7.0"
+    "@valkey/valkey-glide-linux-arm64-musl": "npm:2.7.0"
+    "@valkey/valkey-glide-linux-x64-gnu": "npm:2.7.0"
+    "@valkey/valkey-glide-linux-x64-musl": "npm:2.7.0"
+    "@valkey/valkey-glide-win32-x64-msvc": "npm:2.7.0"
     long: "npm:5"
     protobufjs: "npm:^7.6.3"
   dependenciesMeta:
@@ -4832,7 +4840,9 @@ __metadata:
       optional: true
     "@valkey/valkey-glide-linux-x64-musl":
       optional: true
-  checksum: 10c0/7113c532b436683e7038669cf7047a7e5c0ffbb72a45af90a444d2ccec659fcc4b2a011fc6defa5ea4859cc85d1e081984b345a09bff63197ec34f96a606c211
+    "@valkey/valkey-glide-win32-x64-msvc":
+      optional: true
+  checksum: 10c0/ac2ae0109f86fa82697725cd71d2e3ca636ec2d7b064f240e2612d097529a40cefc1a2793627740109e8e0a8d47226ccf96e20daac154a880179ec88dacfb6a7
   languageName: node
   linkType: hard
 
@@ -10872,7 +10882,7 @@ __metadata:
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
     "@unleash/nextjs": "npm:^1.6.7"
-    "@valkey/valkey-glide": "npm:^2.6.0"
+    "@valkey/valkey-glide": "npm:^2.7.0"
     "@vitest/coverage-v8": "npm:5.1.2"
     asciichart: "npm:^1.5.25"
     clsx: "npm:^2.1.1"
