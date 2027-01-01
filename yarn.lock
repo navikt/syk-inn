@@ -588,6 +588,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@envelop/core@npm:^6.0.2":
+  version: 6.0.2
+  resolution: "@envelop/core@npm:6.0.2"
+  dependencies:
+    "@envelop/instrumentation": "npm:^2.0.1"
+    "@envelop/types": "npm:^6.0.2"
+    "@whatwg-node/promise-helpers": "npm:^2.0.2"
+    tslib: "npm:^2.5.0"
+  checksum: 10c0/2558d3f3895e2ac166f361d52c2425592512e92c21ca2318144b4b471ca7a398b9e6cb34e3c14b930d67c54bc87e8e85b0291cc799b8ab66e42b9af8060d7623
+  languageName: node
+  linkType: hard
+
 "@envelop/instrumentation@npm:^1.0.1":
   version: 1.0.1
   resolution: "@envelop/instrumentation@npm:1.0.1"
@@ -652,6 +664,16 @@ __metadata:
     "@whatwg-node/promise-helpers": "npm:^2.0.2"
     tslib: "npm:^2.5.0"
   checksum: 10c0/ca5c3ac2aa78eaedee431d965a24f15510690a994aa794f480819c65e2ceef48e00e506055991f7d370830d1692aa6af860fb470fd4e76ce5779d381efc89f6e
+  languageName: node
+  linkType: hard
+
+"@envelop/types@npm:^6.0.2":
+  version: 6.0.2
+  resolution: "@envelop/types@npm:6.0.2"
+  dependencies:
+    "@whatwg-node/promise-helpers": "npm:^2.0.2"
+    tslib: "npm:^2.5.0"
+  checksum: 10c0/f81947163c79f616c095cba57070445df8f0e9d7ff6cc3339dc882750e908523c15b3fad430ad926b20ef1433df1627a8c5428874da4c661a1c82a0b9e2ac64c
   languageName: node
   linkType: hard
 
@@ -4992,16 +5014,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@whatwg-node/server@npm:^0.13.3":
-  version: 0.13.3
-  resolution: "@whatwg-node/server@npm:0.13.3"
+"@whatwg-node/server@npm:^0.13.4":
+  version: 0.13.4
+  resolution: "@whatwg-node/server@npm:0.13.4"
   dependencies:
     "@envelop/instrumentation": "npm:^2.0.0"
     "@whatwg-node/disposablestack": "npm:^0.1.0"
     "@whatwg-node/fetch": "npm:^0.12.0"
     "@whatwg-node/promise-helpers": "npm:^2.0.2"
     tslib: "npm:^2.9.1"
-  checksum: 10c0/e13f0cce961e0a0a9d86bcabf35f77afa53f4b95335404ea844527cdfced788d007065025f6536b0b4b627b6bcf65aa0d249334f6c283c336eb857eec883df1b
+  checksum: 10c0/055e958c78fd6edb2b06534e4079ba7dbbba048c7cf88a8c9c1133978488dceab669b0974cd95179b40fdc1e7a43bb023b5cb21b4691fa5de94bbd4a0a99db97
   languageName: node
   linkType: hard
 
@@ -6790,11 +6812,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql-yoga@npm:^6.1.1":
-  version: 6.1.1
-  resolution: "graphql-yoga@npm:6.1.1"
+"graphql-yoga@npm:^6.2.1":
+  version: 6.2.1
+  resolution: "graphql-yoga@npm:6.2.1"
   dependencies:
-    "@envelop/core": "npm:^6.0.1"
+    "@envelop/core": "npm:^6.0.2"
     "@envelop/instrumentation": "npm:^2.0.1"
     "@graphql-hive/logger": "npm:^1.1.1"
     "@graphql-tools/executor": "npm:^4.1.2"
@@ -6803,12 +6825,12 @@ __metadata:
     "@graphql-yoga/subscription": "npm:^6.0.0"
     "@whatwg-node/fetch": "npm:^0.12.0"
     "@whatwg-node/promise-helpers": "npm:^2.0.2"
-    "@whatwg-node/server": "npm:^0.13.3"
+    "@whatwg-node/server": "npm:^0.13.4"
     lru-cache: "npm:^10.0.0"
     tslib: "npm:^2.8.1"
   peerDependencies:
     graphql: ^16.0.0 || ^17.0.0
-  checksum: 10c0/65f7915db637d62dab421035a257449b92d2d21cd6a267311b571ec69b4fd8d51788460d5606c2bbddd210b73accc1631097914230bd9e931c0dc73cd449e2b2
+  checksum: 10c0/52d6e865f1ce3e142ce96210501f0eb1052368932b1f4d48c5d7966a5085ec5d3bc7664b949d8a5979931d1b4e473805261035ca44f7ce33ba8657f5cdc375aa
   languageName: node
   linkType: hard
 
@@ -10880,7 +10902,7 @@ __metadata:
     date-fns: "npm:^4.4.0"
     fuse.js: "npm:^7.5.0"
     graphql: "npm:^16.15.0"
-    graphql-yoga: "npm:^6.1.1"
+    graphql-yoga: "npm:^6.2.1"
     hono: "npm:^4.13.24"
     husky: "npm:^9.1.7"
     jose: "npm:^6.3.0"
