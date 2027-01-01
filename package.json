@@ -64,7 +64,7 @@
         "@reduxjs/toolkit": "^2.16.0",
         "@types/mdx": "^2.0.14",
         "@unleash/nextjs": "^1.6.7",
-        "@valkey/valkey-glide": "^2.6.0",
+        "@valkey/valkey-glide": "^2.7.0",
         "clsx": "^2.1.1",
         "date-fns": "^4.4.0",
         "fuse.js": "^7.5.0",
