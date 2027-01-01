@@ -4571,13 +4571,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/use-sync-external-store@npm:^0.0.6":
-  version: 0.0.6
-  resolution: "@types/use-sync-external-store@npm:0.0.6"
-  checksum: 10c0/77c045a98f57488201f678b181cccd042279aff3da34540ad242f893acc52b358bd0a8207a321b8ac09adbcef36e3236944390e2df4fcedb556ce7bb2a88f2a8
-  languageName: node
-  linkType: hard
-
 "@types/ws@npm:^8.18.2":
   version: 8.18.2
   resolution: "@types/ws@npm:8.18.2"
@@ -9780,12 +9773,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-redux@npm:^9.3.1":
-  version: 9.3.1
-  resolution: "react-redux@npm:9.3.1"
-  dependencies:
-    "@types/use-sync-external-store": "npm:^0.0.6"
-    use-sync-external-store: "npm:^1.4.0"
+"react-redux@npm:^9.3.3":
+  version: 9.3.3
+  resolution: "react-redux@npm:9.3.3"
   peerDependencies:
     "@types/react": ^18.2.25 || ^19
     react: ^18.0 || ^19
@@ -9795,7 +9785,7 @@ __metadata:
       optional: true
     redux:
       optional: true
-  checksum: 10c0/71898ea69fc16447dd0876886ed2572d8f53cf8e92fc96bc477508f686e37f9d8ecfcc6e4e9b8a576c06587c566bd89ce468307e1c32befaddc46acc8d1221b4
+  checksum: 10c0/ca4510da323a6707ad9e62857d1977b579ea7d2a9ae66294830a5e87cac02c06a0fc0c2cd822885e94ec8b95c085deb423a3ffd6ddd1354c1ff9da4e00c2e774
   languageName: node
   linkType: hard
 
@@ -10906,7 +10896,7 @@ __metadata:
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-hook-form: "npm:7.93.0"
-    react-redux: "npm:^9.3.1"
+    react-redux: "npm:^9.3.3"
     remark-gfm: "npm:^4.0.1"
     remeda: "npm:^2.62.4"
     rxjs: "npm:^7.8.2"
@@ -11577,15 +11567,6 @@ __metadata:
   peerDependencies:
     react: ">=16.13"
   checksum: 10c0/f21f4239d774182e5389172321f00db487b415a97f5835abbe99d228eec45e3fd97803a52a25db6216ae6e1e1203b3f523336d94695dc683c661bad36a318891
-  languageName: node
-  linkType: hard
-
-"use-sync-external-store@npm:^1.4.0":
-  version: 1.7.0
-  resolution: "use-sync-external-store@npm:1.7.0"
-  peerDependencies:
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-  checksum: 10c0/6bae7cb778ce611131ec830c4e469fbc2872acefc25d2e4cf1c28b8628690689770742a9f2f0642c95134f9c77041fee60f0352f81ca43f96643b0ed01774726
   languageName: node
   linkType: hard
 
