@@ -120,7 +120,7 @@
         "oxlint": "1.97.0",
         "oxlint-tsgolint": "^7.0.2009",
         "pdf-parse": "^2.4.5",
-        "postcss": "^8.5.34",
+        "postcss": "^8.5.35",
         "tailwindcss": "^4.3.5",
         "testcontainers": "^12.2.2",
         "typescript": "^7.0.2",
