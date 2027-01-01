@@ -2973,6 +2973,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@opentelemetry/core@npm:3.2.0":
+  version: 3.2.0
+  resolution: "@opentelemetry/core@npm:3.2.0"
+  dependencies:
+    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.10.0 <1.11.0"
+  checksum: 10c0/420a553a82937a1ba4b81b1d165193b397c5ab2970e028c9642dbe5bd193690adf35e7270c53bf5cce03ff30622798688b72feb5b15125f21d58b03f1c3b04fa
+  languageName: node
+  linkType: hard
+
 "@opentelemetry/exporter-trace-otlp-http@npm:^0.223.0":
   version: 0.223.0
   resolution: "@opentelemetry/exporter-trace-otlp-http@npm:0.223.0"
@@ -10860,7 +10871,7 @@ __metadata:
     "@navikt/tsm-oxlint": "npm:^0.0.7"
     "@next/mdx": "npm:^16.5.1"
     "@opentelemetry/api": "npm:1.9.1"
-    "@opentelemetry/core": "npm:2.12.0"
+    "@opentelemetry/core": "npm:3.2.0"
     "@parcel/watcher": "npm:^2.6.0"
     "@reduxjs/toolkit": "npm:^2.16.0"
     "@tailwindcss/postcss": "npm:^4.3.5"
