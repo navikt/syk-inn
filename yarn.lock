@@ -6900,10 +6900,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hono@npm:^4.13.24":
-  version: 4.13.24
-  resolution: "hono@npm:4.13.24"
-  checksum: 10c0/63fa092bd79fd7bef9a7b184024f5caf9d796c9d256c17f48d69d5479cac76c44d59a72f831abc379e2cf86b0785035bcc1eb562b61f1f6eaaf210bb4a10f4d4
+"hono@npm:^5.0.6":
+  version: 5.0.6
+  resolution: "hono@npm:5.0.6"
+  checksum: 10c0/12d510cc046cd4229b1018e5595ac01dc5e681435879c6155f886608ca0b09bbf204bfa5d239e7908d7cb47f0331c4c89f8a5479afa8c268141b222eeb41ae0f
   languageName: node
   linkType: hard
 
@@ -10881,7 +10881,7 @@ __metadata:
     fuse.js: "npm:^7.5.0"
     graphql: "npm:^16.15.0"
     graphql-yoga: "npm:^6.1.1"
-    hono: "npm:^4.13.24"
+    hono: "npm:^5.0.6"
     husky: "npm:^9.1.7"
     jose: "npm:^6.3.0"
     kafkajs: "npm:^2.2.4"
