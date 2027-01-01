@@ -10913,7 +10913,7 @@ __metadata:
     sonner: "npm:^2.0.8"
     tailwind-merge: "npm:^3.7.3"
     tailwindcss: "npm:^4.3.5"
-    testcontainers: "npm:^12.2.2"
+    testcontainers: "npm:^12.2.4"
     typescript: "npm:^7.0.2"
     vite: "npm:^8.4.2"
     vitest: "npm:^5.1.2"
@@ -10989,6 +10989,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tar-fs@npm:^3.1.4":
+  version: 3.1.5
+  resolution: "tar-fs@npm:3.1.5"
+  dependencies:
+    bare-fs: "npm:^4.0.1"
+    bare-path: "npm:^3.0.0"
+    pump: "npm:^3.0.0"
+    tar-stream: "npm:^3.3.0"
+  dependenciesMeta:
+    bare-fs:
+      optional: true
+    bare-path:
+      optional: true
+  checksum: 10c0/89f5d5d604488a84e8eb20c77689f920973f44ffa0298586ff24d49f20d385934b5624930d65dbeadeec7327fa8f6ea283ccba8e1b561005373d758b194b0477
+  languageName: node
+  linkType: hard
+
 "tar-stream@npm:^2.1.4":
   version: 2.2.0
   resolution: "tar-stream@npm:2.2.0"
@@ -11002,7 +11019,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar-stream@npm:^3.0.0, tar-stream@npm:^3.3.0":
+"tar-stream@npm:^3.0.0, tar-stream@npm:^3.2.2, tar-stream@npm:^3.3.0":
   version: 3.3.0
   resolution: "tar-stream@npm:3.3.0"
   dependencies:
@@ -11077,6 +11094,29 @@ __metadata:
     tmp: "npm:^0.2.7"
     undici: "npm:^8.12.4"
   checksum: 10c0/0239e30f677e1b56d83948fb58e8b1a6f95698f008b3eb53695a2e9021a419b839f50c914f8400acf33002a5307645ef1cb17b92c54afeb7212584f27b7bde6a
+  languageName: node
+  linkType: hard
+
+"testcontainers@npm:^12.2.4":
+  version: 12.2.4
+  resolution: "testcontainers@npm:12.2.4"
+  dependencies:
+    "@balena/dockerignore": "npm:^1.0.2"
+    "@types/dockerode": "npm:^4.0.2"
+    async-lock: "npm:^1.5.0"
+    byline: "npm:^5.0.0"
+    debug: "npm:^4.4.3"
+    docker-compose: "npm:^1.5.0"
+    dockerode: "npm:^5.0.1"
+    get-port: "npm:^5.1.1"
+    proper-lockfile: "npm:^4.1.2"
+    properties-reader: "npm:^3.0.1"
+    ssh2: "npm:^1.17.0"
+    tar-fs: "npm:^3.1.4"
+    tar-stream: "npm:^3.2.2"
+    tmp: "npm:^0.2.7"
+    undici: "npm:^8.14.1"
+  checksum: 10c0/bb09f1ceadb012429ebebc56b90e7de5fc91abc1b453bafc18293e910131a15169304556fdd3808a6e71d0df6bc273c2e5f5c4f781d6bafb87da9883d63e95f1
   languageName: node
   linkType: hard
 
@@ -11429,6 +11469,13 @@ __metadata:
   version: 8.14.0
   resolution: "undici@npm:8.14.0"
   checksum: 10c0/dac88ed300cffff8ed7ad14c7607668b89e87594dee4362a6d936b0764fad4ac63607a7b77b0f2758c66be6094aa3ce567f2162478f9fbf5ccf47b8f8e447e84
+  languageName: node
+  linkType: hard
+
+"undici@npm:^8.14.1":
+  version: 8.14.1
+  resolution: "undici@npm:8.14.1"
+  checksum: 10c0/ce604ad22d8387b49a97d4e264f7ced1ec8468129baed6da7a9787ee5c90738726d6f14cfc70b983e23c4911df9c6b2f5b4a321ee85520598c0f755e01692d76
   languageName: node
   linkType: hard
 
