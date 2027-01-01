@@ -101,7 +101,7 @@
         "@limegrass/eslint-plugin-import-alias": "^1.6.1",
         "@parcel/watcher": "^2.6.0",
         "@tailwindcss/postcss": "^4.3.5",
-        "@testcontainers/kafka": "^12.2.2",
+        "@testcontainers/kafka": "^12.2.4",
         "@testcontainers/postgresql": "^12.2.2",
         "@types/asciichart": "^1.5.8",
         "@types/node": "^26.6.11",
